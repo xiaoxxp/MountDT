@@ -32,16 +32,18 @@ flowchart LR
 
 These labels describe observed mounting roles. An observed role is a behavioral cue and requires additional evidence to establish reproductive status.
 
+## Environment
+
+The detector experiments used Linux, Python 3.8.10, PyTorch 1.12.1 and CUDA 11.3 on an NVIDIA RTX 3090. This is the manuscript environment.
+
 ## Quick start
 
-Run from the repository root. The table summary and demonstration use Python 3.8 or later and the standard library.
+The repository currently provides two integration components:
 
-```bash
-python scripts/summarize_table5.py
-python -m examples.synthetic_tracking
-```
+- [PKD loss](pmsdnet/pkd.py) accepts aligned P3, P4 and P5 features in NCHW format from the student and frozen teacher. Training used a distillation coefficient of 6 over 200 epochs. The method follows the PKD formulation by Cao et al. (2022).
+- [Dual-role tracking](pmsdnet/role_tracking.py) accepts the first frame, preselected `oestrus-1` and `oestrus-2` boxes in pixel `(x, y, width, height)` format, and a factory that creates independent tracker instances. Running it on farm footage requires an ODTrack-compatible MCATrack adapter and checkpoint.
 
-The first command recomputes the means and sample standard deviations across the three runs in Table 5. The second demonstrates how two role-labelled detection boxes are delivered to independent trackers using synthetic coordinates. [PKD and the tracker interface](docs/reproduction.md) describes model integration, study settings, and release status.
+The standalone training, evaluation and video demo entry points are pending release. Full video inference requires the PMSDNet detector and MCATrack weights.
 
 ## Results
 
@@ -52,7 +54,7 @@ The first command recomputes the means and sample standard deviations across the
 | RT-DETR-R18 | 87.47 | 78.98 | 20.09 | 59.34 |
 | PMSDNet | 93.35 | 87.65 | 16.05 | 53.72 |
 
-Table 2 reports a fixed comparison run. In the three-run Table 5 comparison with a frozen R50 teacher, CWD achieved the highest mean mAP50 (93.90%) and mounted-cow AP50 (88.61%). PKD achieved the highest mounting-cow AP50 (96.96%) and 93.60% mean mAP50. [Detector comparison](results/table2_detection.csv) · [Table 5 per-run results](results/table5_distillation_runs.csv) · [Teacher comparison](results/table6_teacher_selection.csv)
+Table 2 reports a fixed comparison run on the manuscript validation split.
 
 ### Tracking on CowMount-Track (Table 7)
 
@@ -61,13 +63,13 @@ Table 2 reports a fixed comparison run. In the three-run Table 5 comparison with
 | ODTrack | 80.33 | 80.45 | 79.56 | 97.00 |
 | MCATrack | 84.82 | 86.14 | 85.77 | 99.23 |
 
-Both trackers used annotated first-frame boxes and a search factor of 4 for this comparison. [Full Table 7](results/table7_tracking.csv)
+Both trackers used annotated first-frame boxes and a search factor of 4 for this comparison. In the proposed detection-to-tracking workflow, PMSDNet supplies the two initial boxes.
 
 ## Data and weights
 
 CowMount-Track has 81 sequences and 162 role-labelled trajectories. The main tracking evaluation used 18 sequences. The detection dataset contains frame-level interaction and participant boxes.
 
-This companion includes the PKD loss, an interface for independent role tracking, and selected aggregate experiment records. Access to the original farm frames, annotations, trained checkpoints, and complete training and evaluation pipelines is pending.
+Access to the original farm frames, annotations and trained checkpoints is pending.
 
 ## Citation
 
