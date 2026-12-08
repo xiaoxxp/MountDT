@@ -12,17 +12,9 @@ PMSDNet detects the mounting interaction and identifies the two participants. It
 
 MCATrack fine-tunes ODTrack on farm footage. The detection-to-tracking workflow initializes two independent single-object tracker instances with the role-specific boxes and shares the same weights across both instances.
 
-```mermaid
-flowchart LR
-    A["Farm video"] --> B["PMSDNet"]
-    B --> I["Mounting interaction box"]
-    B --> C["Mounting cow box"]
-    B --> D["Mounted cow box"]
-    C --> E["MCATrack for mounting cow"]
-    D --> F["MCATrack for mounted cow"]
-    E --> G["Role-labelled trajectories"]
-    F --> G
-```
+![Figure 6. PMFDNet mounting-interaction detection and MCATrack tracking of both cows](figure-6.png)
+
+*Figure 6. Detection and tracking of the two participants in a mounting event. The latest manuscript uses the name PMFDNet for the detector.*
 
 | Label | Meaning |
 | --- | --- |
