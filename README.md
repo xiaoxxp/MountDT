@@ -1,68 +1,41 @@
 # Dairy Cow Estrus Mounting Detection and Tracking
 
-**奶牛发情爬跨检测与跟踪 · PMSDNet + MCATrack**
+*Which dairy cow shows signs of estrus? Identifying mounting roles with supervision from interaction regions and tracking of both cows*
 
-Research companion for *Which dairy cow shows signs of estrus? Identifying mounting roles with interaction-region supervision and tracking of both cows*.
+## 1. Abstract
 
-Haowen Pan, Xingshi Xu, Seri Azi, Xiangfeng Kong, Xiaopeng Du, and Huaibo Song.
+During mounting, the two cows overlap, which makes their roles difficult to distinguish. We combine PMFDNet, a detector that predicts the interaction region and both role-specific boxes, with MCATrack, which follows both cows after initialization. PMFDNet achieved 93.60% mAP50 and 93.04% F1 on the detection validation split. On the tracking test sequences, MCATrack achieved 84.82% success AUC and 85.77% HOTA.
 
-## Method
+## 2. What we do
 
-PMSDNet detects the mounting interaction and identifies the two participants. It uses a partial-channel dual-branch residual block in stages 4 and 5, DEIM annotation supervision, and three-scale Pearson correlation coefficient-based knowledge distillation (PKD). The final distillation configuration uses a frozen RT-DETR-R50 teacher for 200 epochs. Inference uses the student EMA weights.
-
-MCATrack fine-tunes ODTrack on farm footage. The detection-to-tracking workflow initializes two independent single-object tracker instances with the role-specific boxes and shares the same weights across both instances.
+We detect the mounting interaction, identify the mounting cow and the mounted cow, and follow both animals as they separate.
 
 ![Figure 6. PMFDNet mounting-interaction detection and MCATrack tracking of both cows](figure-6.png)
 
-*Figure 6. Detection and tracking of the two participants in a mounting event. The latest manuscript uses the name PMFDNet for the detector.*
+*Figure 6. Detection and tracking of the two participants in a mounting event.*
 
-| Label | Meaning |
-| --- | --- |
-| `Mounting` | Interaction region containing the mounting pair |
-| `oestrus-1` | Cow performing the mounting |
-| `oestrus-2` | Cow being mounted |
+## 3. Why we do it
 
-These labels describe observed mounting roles. An observed role is a behavioral cue and requires additional evidence to establish reproductive status.
+1. Mounting is a behavioral cue for estrus monitoring. Identifying which cow performs the mounting and which cow is mounted helps staff follow up on the observed event.
+2. The two cows often occlude each other during mounting. After they separate, tracking preserves the role assigned at detection.
 
-## Environment
+## 4. What we accomplished
 
-The detector experiments used Linux, Python 3.8.10, PyTorch 1.12.1 and CUDA 11.3 on an NVIDIA RTX 3090. This is the manuscript environment.
+1. PMFDNet uses partial-channel dual-branch residual blocks and combines DEIM detection supervision with multi-scale feature distillation in IRSD.
+2. MCATrack fine-tunes ODTrack on farm videos. Two tracker instances share model weights and maintain separate states for the mounting and mounted cows.
 
-## Quick start
+## 5. Environment
 
-The repository currently provides two integration components:
+Detector experiments used Linux, Python 3.8.10, PyTorch 1.12.1, CUDA 11.3, and an NVIDIA RTX 3090.
 
-- [PKD loss](pmsdnet/pkd.py) accepts aligned P3, P4 and P5 features in NCHW format from the student and frozen teacher. Training used a distillation coefficient of 6 over 200 epochs. The method follows the PKD formulation by Cao et al. (2022).
-- [Dual-role tracking](pmsdnet/role_tracking.py) accepts the first frame, preselected `oestrus-1` and `oestrus-2` boxes in pixel `(x, y, width, height)` format, and a factory that creates independent tracker instances. Running it on farm footage requires an ODTrack-compatible MCATrack adapter and checkpoint.
+## 6. Quick Start
 
-The standalone training, evaluation and video demo entry points are pending release. Full video inference requires the PMSDNet detector and MCATrack weights.
+The repository currently includes the [PKD loss](pmsdnet/pkd.py) and [dual-role tracking interface](pmsdnet/role_tracking.py). Training, validation, and video demo scripts are pending release.
 
-## Results
+## 7. Dataset
 
-### Detection on the manuscript validation split (Table 2)
+CowMount-Track contains 81 video sequences and 162 role-labelled trajectories. Of the 81 sequences, 63 were used for in-domain adaptation and 18 for tracking tests. Dataset and checkpoint download links are pending.
 
-| Model | mAP50 (%) | AP50 for mounted cow (%) | Parameters (M) | GFLOPs per image |
-| --- | ---: | ---: | ---: | ---: |
-| RT-DETR-R18 | 87.47 | 78.98 | 20.09 | 59.34 |
-| PMSDNet | 93.35 | 87.65 | 16.05 | 53.72 |
+## 8. Results
 
-Table 2 reports a fixed comparison run on the manuscript validation split.
-
-### Tracking on CowMount-Track (Table 7)
-
-| Tracker | Success AUC (%) | F1 (%) | HOTA (%) | IDF1 (%) |
-| --- | ---: | ---: | ---: | ---: |
-| ODTrack | 80.33 | 80.45 | 79.56 | 97.00 |
-| MCATrack | 84.82 | 86.14 | 85.77 | 99.23 |
-
-Both trackers used annotated first-frame boxes and a search factor of 4 for this comparison. In the proposed detection-to-tracking workflow, PMSDNet supplies the two initial boxes.
-
-## Data and weights
-
-CowMount-Track has 81 sequences and 162 role-labelled trajectories. The main tracking evaluation used 18 sequences. The detection dataset contains frame-level interaction and participant boxes.
-
-Access to the original farm frames, annotations and trained checkpoints is pending.
-
-## Citation
-
-For attribution, use the manuscript title and author list above. Publication venue and DOI are pending.
+PMFDNet achieved 88.11% AP50 for the mounted cow at 134.57 FPS. On the tracking test sequences, MCATrack improved HOTA from 79.56% to 85.77% compared with ODTrack. Both trackers used annotated first-frame boxes and a search factor of 4.
