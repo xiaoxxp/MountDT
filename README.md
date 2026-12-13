@@ -30,7 +30,10 @@ Detector experiments used Linux, Python 3.8.10, PyTorch 1.12.1, CUDA 11.3, and a
 
 ## 6. Quick Start
 
-The repository currently includes the [PKD loss](pmsdnet/pkd.py) and [dual-role tracking interface](pmsdnet/role_tracking.py). Training, validation, and video demo scripts are pending release.
+1. **Training.** Set the detection dataset and model configuration paths, then run PMFDNet training.
+2. **Demo.** Set the input video and the PMFDNet and MCATrack checkpoint paths, then run detection and tracking.
+
+The training and demo scripts are pending release.
 
 ## 7. Dataset
 
