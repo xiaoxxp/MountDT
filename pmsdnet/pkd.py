@@ -1,4 +1,4 @@
-"""Three-scale, channel-normalized PKD loss used in PMSDNet training."""
+"""Three-scale, channel-normalized PKD loss used in PMFDNet training."""
 
 import torch
 from torch.nn import functional as F
