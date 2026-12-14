@@ -1,5 +1,0 @@
-tracker,success_auc_pct,f1_pct,hota_pct,idf1_pct
-TransT,67.27,63.77,61.04,77.57
-SUTrack,75.21,70.58,69.83,81.34
-ODTrack,80.33,80.45,79.56,97.00
-MCATrack,84.82,86.14,85.77,99.23
