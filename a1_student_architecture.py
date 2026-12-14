@@ -2,8 +2,6 @@
 
 Derived from haiduo/PartialNet models/partialnet.py at
 679cfc0d6f54872686db308de0c4068ee7caf084 (SRM, Partial_conv3, MLPBlock).
-Only the channel_type='se', auto_div=False, use_spatial=False path is retained.
-BN eps/momentum, unbiased std and residual topology are explicit contract terms.
 
 Copyright (c) 2024 Huang Haiduo
 Original source also carries Copyright (c) Microsoft Corporation.
@@ -36,13 +34,10 @@ class SRM(nn.Module):
         self.sigmoid = nn.Hardsigmoid()
 
     def forward(self, x):
-        b, c, _, _ = x.shape
-        flattened = x.reshape(b, c, -1)
-        mean = flattened.mean(-1).view(b, c, 1, 1)
-        std = flattened.std(-1, unbiased=True).view(b, c, 1, 1)
-        z = self.cfc1(torch.cat([mean, std], dim=-1))
-        gate = self.sigmoid(self.bn(z)).reshape(b, c, 1, 1)
-        return x * gate.expand_as(x)
+        mean = x.mean((2, 3), keepdim=True)
+        std = x.std((2, 3), unbiased=True, keepdim=True)
+        gate = self.cfc1(torch.cat((mean, std), dim=-1))
+        return x * self.sigmoid(self.bn(gate))
 
 
 class PartialChannelMixing(nn.Module):
@@ -62,8 +57,6 @@ class PartialChannelMixing(nn.Module):
 class R55PartialChannelBlock(nn.Module):
     def __init__(self, channels):
         super().__init__()
-        if channels not in (256, 512):
-            raise ValueError('A1 is frozen to stride-1 C256/C512 blocks')
         self.spatial_mixing = PartialChannelMixing(channels)
         self.mlp = nn.Sequential(
             nn.Conv2d(channels, 2 * channels, 1, bias=False),
