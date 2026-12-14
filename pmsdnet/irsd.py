@@ -1,6 +1,5 @@
 import torch
 from torch.nn import functional as F
-from ultralytics import RTDETR
 from ultralytics.models.rtdetr.train import RTDETRTrainer
 from ultralytics.models.utils.loss import RTDETRDetectionLoss
 
@@ -30,10 +29,9 @@ def decoder_features(model, forward):
 
 def attach_irsd(trainer):
     student = trainer.model
-    teacher = RTDETR(trainer.teacher_path).model.float().to(trainer.device)
-    teacher.eval().requires_grad_(False)
-    student.criterion = MatchabilityLoss(nc=3, use_vfl=False, use_sl=False,
-                                        use_emasl=False, use_svfl=False, use_emasvfl=False)
+    teacher = torch.load(trainer.teacher_path, map_location="cpu")["model"]
+    teacher.float().to(trainer.device).eval().requires_grad_(False)
+    student.criterion = MatchabilityLoss(nc=3)
     detection_loss = student.loss
 
     def loss(batch, preds=None):
@@ -63,11 +61,9 @@ class IRSDTrainer(RTDETRTrainer):
 
     def save_model(self):
         # Keep the teacher and training-only loss out of student checkpoints.
-        loss = self.model.__dict__.pop("loss")
-        criterion = self.model.criterion
-        del self.model.criterion
+        loss, criterion = self.model.loss, self.model.criterion
+        del self.model.loss, self.model.criterion
         try:
             return super().save_model()
         finally:
-            self.model.criterion = criterion
-            self.model.loss = loss
+            self.model.loss, self.model.criterion = loss, criterion
