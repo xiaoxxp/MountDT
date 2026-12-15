@@ -60,7 +60,6 @@ class IRSDTrainer(RTDETRTrainer):
         return super().train()
 
     def save_model(self):
-        # Keep the teacher and training-only loss out of student checkpoints.
         loss, criterion = self.model.loss, self.model.criterion
         del self.model.loss, self.model.criterion
         try:
