@@ -48,9 +48,9 @@ def demo(detector, params, source):
 
 
 if __name__ == "__main__":
-    params = parameters("")  # ODTrack configuration name
-    params.checkpoint = ""  # MCATrack checkpoint
+    params = parameters("")
+    params.checkpoint = ""
     params.search_factor = 4
     params.debug = 0
-    detector = RTDETR("")  # PMFDNet checkpoint
-    demo(detector, params, "")  # Input video
+    detector = RTDETR("")
+    demo(detector, params, "")
