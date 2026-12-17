@@ -43,3 +43,5 @@ CowMount-Track contains 81 video sequences and 162 role-labelled trajectories. O
 ## 8. Results
 
 PMFDNet achieved 88.11% AP50 for the mounted cow at 134.57 FPS. On the tracking test sequences, MCATrack improved HOTA from 79.56% to 85.77% compared with ODTrack. Both trackers used annotated first-frame boxes and a search factor of 4.
+
+[**Performance display**](https://raw.githubusercontent.com/xiaoxxp/MountDT/main/Effect%20display.mp4)
