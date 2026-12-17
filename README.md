@@ -26,7 +26,15 @@ We detect the mounting interaction, identify the mounting cow and the mounted co
 
 ## 5. Environment
 
-Detector experiments used Linux, Python 3.8.10, PyTorch 1.12.1, CUDA 11.3, and an NVIDIA RTX 3090. The scripts require the project’s custom RT-DETR code and ODTrack on the Python path.
+The experimental platform ran Linux and used an NVIDIA GeForce RTX 3090 graphics processing unit (GPU). The PMFDNet software environment comprised Python 3.8.10, PyTorch 1.12.1, and CUDA 11.3.
+
+```bash
+conda create -n pmfdnet python=3.8.10 -y
+conda activate pmfdnet
+pip install torch==1.12.1+cu113 torchvision==0.13.1+cu113 --extra-index-url https://download.pytorch.org/whl/cu113
+pip install numpy==1.24.3 opencv-python==4.10.0.84 albumentations==1.3.1
+pip install scipy pandas matplotlib PyYAML tqdm pycocotools thop
+```
 
 ## 6. Quick Start
 
