@@ -46,10 +46,10 @@ pip install scipy pandas matplotlib PyYAML tqdm pycocotools thop
 
 ## 7. Dataset
 
-CowMount-Track: [Google Drive]() or [Baidu Netdisk]() (download links pending).
+CowMount-Track: [Google Drive](https://github.com/xiaoxxp/MountDT/blob/main/CowMount-Track/Google-Drive) or [Baidu Netdisk](https://github.com/xiaoxxp/MountDT/blob/main/CowMount-Track/Baidu-Netdisk) (download links pending).
 
 ## 8. Results
 
-PMFDNet achieved 88.11% AP50 for the mounted cow at 141.16 FPS. On the tracking test sequences, MCATrack improved HOTA from 79.56% to 85.77% compared with ODTrack. Both trackers used annotated first-frame boxes and a search factor of 4.
+PMFDNet achieved 88.11% AP50 for the mounted cow at 141.16 FPS. In the proposed workflow, PMFDNet's two role-specific detection boxes initialize separate MCATrack instances. For the tracking evaluation, both ODTrack and MCATrack used annotated first-frame boxes and a search factor of 4. MCATrack improved HOTA from 79.56% to 85.77% compared with ODTrack.
 
 [**Performance display**](https://raw.githubusercontent.com/xiaoxxp/MountDT/main/Effect%20display.mp4)
