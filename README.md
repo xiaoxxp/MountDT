@@ -46,7 +46,7 @@ pip install scipy pandas matplotlib PyYAML tqdm pycocotools thop
 
 ## 7. Dataset
 
-CowMount-Track contains 81 video sequences and 162 role-labelled trajectories. Of the 81 sequences, 63 were used for in-domain adaptation and 18 for tracking tests.
+CowMount-Track: [Google Drive]() or [Baidu Netdisk]() (download links pending).
 
 ## 8. Results
 
