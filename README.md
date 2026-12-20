@@ -46,7 +46,7 @@ pip install scipy pandas matplotlib PyYAML tqdm pycocotools thop
 
 ## 7. Dataset
 
-CowMount-Track: [Google Drive](https://github.com/xiaoxxp/MountDT/blob/main/CowMount-Track/Google-Drive) or [Baidu Netdisk](https://github.com/xiaoxxp/MountDT/blob/main/CowMount-Track/Baidu-Netdisk) (download links pending).
+YOLO-TransT dataset: [Google Drive](https://drive.google.com/drive/folders/141ugLESIekckWuz_2YrEqxBS9Tpjxx-i?usp=drive_link) or [Baidu Netdisk](https://pan.baidu.com/s/1OpxwcvfrQ8b0rWomOy7WIg) (Code: ed35)
 
 ## 8. Results
 
